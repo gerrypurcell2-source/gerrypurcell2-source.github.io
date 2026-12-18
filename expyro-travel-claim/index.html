@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expyro Travel Claim Calculator</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#002A3A;--orange:#FF9E1B;--paper:#f6f7f8;--line:#d9dee1;--soft:#e9edef;--ink:#1b2a31;--muted:#5d6b72;--good:#1f7a4d;--amber:#fff7ea;--brown:#6b4b13}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Manrope,system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{font-family:'Big Shoulders Display',Impact,'Arial Narrow',sans-serif}
+a{color:var(--navy);font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 56px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;margin-bottom:20px}
+.hd{max-width:1100px;margin:0 auto;padding:24px 16px 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:48px;height:48px;flex:none;border-radius:8px;background:var(--orange);color:var(--navy);display:grid;place-items:center;font:800 30px/1 'Big Shoulders Display',sans-serif}
+h1{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:clamp(26px,6vw,38px);line-height:1}
+.sub{font-size:13px;color:#a9c8d4;margin-top:5px}
+.tag{font-size:13px;color:#a9c8d4;line-height:1.45}
+.tag b{display:block;color:#fff;font-weight:600}
+</style>
+<header>
+  <div class="hd">
+    <div class="brand">
+      <div class="mark">E</div>
+      <div>
+        <h1>Travel claim calculator</h1>
+        <div class="sub">Expyro Fire Safety Group | Fuel, Mileage and Travel Policy v2</div>
+      </div>
+    </div>
+    <div class="tag"><b>Rates checked against HMRC on 17th December 2026</b>Business journeys only, never commuting</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<style>
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 20px;margin-bottom:18px}
+.card h2{margin:0 0 14px;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--navy);display:flex;align-items:center;gap:10px}
+.card h2 i{font:700 12px/1 Manrope,sans-serif;font-style:normal;background:var(--navy);color:#fff;border-radius:5px;padding:4px 7px}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mode{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:12px 13px;cursor:pointer;min-height:44px}
+.mode:hover{border-color:var(--orange)}
+.mode[aria-pressed=true]{border-color:var(--navy);background:#eef5f8;box-shadow:inset 0 0 0 1px var(--navy)}
+.mode b{display:block;font-size:14px;color:var(--navy);line-height:1.25}
+.mode span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.mode small{display:block;margin-top:7px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#b56500}
+@media(max-width:760px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="card noprint">
+  <h2><i>1</i> Who is claiming</h2>
+  <div class="modes" id="modes">
+    <button type="button" class="mode" data-m="van" aria-pressed="true"><b>PAYE employee</b><span>Company van</span><small>Section 1</small></button>
+    <button type="button" class="mode" data-m="own" aria-pressed="false"><b>PAYE employee</b><span>Own vehicle</span><small>Section 2</small></button>
+    <button type="button" class="mode" data-m="sub_own" aria-pressed="false"><b>Subcontractor</b><span>Own vehicle</span><small>Section 3</small></button>
+    <button type="button" class="mode" data-m="sub_van" aria-pressed="false"><b>Subcontractor</b><span>Company van</span><small>Section 4</small></button>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 16px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}
+.lb{display:block;font-size:12px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+input[type=text],input[type=number],input[type=date],select{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--orange);outline-offset:-1px;border-color:var(--orange)}
+.hint{font-size:13px;margin-top:6px;color:var(--good);font-weight:600}
+.hint.off{color:#a14b00}
+.note{font-size:14px;color:var(--muted);margin:14px 0 0;line-height:1.55}
+.reminder{border-left:4px solid var(--orange);background:var(--amber);color:var(--brown);padding:12px 16px;border-radius:0 8px 8px 0;font-size:14px;margin:0 0 18px;line-height:1.55}
+.reminder b{color:#3d2a08}
+</style>
+<section class="card">
+  <h2><i>2</i> Claim details</h2>
+  <div class="grid" id="details"></div>
+  <p class="note" id="note"></p>
+</section>
+
+<div class="reminder noprint" id="reminder"></div>
+
+<style>
+.jh,.jr{display:grid;gap:8px;align-items:center}
+.trip{grid-template-columns:26px 150px repeat(4,minmax(0,1fr)) 84px 70px 40px}
+.visit{grid-template-columns:26px 150px minmax(0,1.4fr) minmax(0,1.2fr) 92px 78px 92px 112px 40px}
+.jh{font-size:11.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--muted);padding:0 0 8px;border-bottom:2px solid var(--line)}
+.jh .r{text-align:right}.jh .c{text-align:center}
+.jr{padding:8px 0;border-bottom:1px solid var(--soft)}
+.jn{font-size:13px;font-weight:700;color:var(--muted);text-align:center}
+.jn em{display:none;font-style:normal}
+.f{display:block}
+.f>span{display:none}
+.f.r,.f.r input{text-align:right}
+.f.ck{display:flex;justify-content:center;align-items:center}
+.f.ck input{width:24px;height:24px;margin:0;accent-color:var(--good);cursor:pointer}
+.out{font-weight:700;color:var(--navy);font-size:15px}
+.out.dim{color:var(--muted);font-weight:500;font-size:13px}
+.del{width:40px;height:40px;border:0;background:none;border-radius:8px;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.del:hover{background:#fbe7e3;color:#c0392b}
+.add{margin-top:14px;min-height:44px;border:1px dashed var(--line);background:var(--paper);color:var(--navy);font-weight:700;border-radius:8px;padding:9px 16px;cursor:pointer}
+.add:hover{border-color:var(--orange)}
+@media(max-width:860px){
+  .jh{display:none}
+  .jr{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;position:relative}
+  .jn{grid-column:1/-1;text-align:left;color:var(--navy);font-size:14px}
+  .jn em{display:inline}
+  .f>span{display:block;font-size:12px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;text-align:left}
+  .f.w{grid-column:1/-1}
+  .f.r,.f.r input{text-align:left}
+  .f.ck{justify-content:flex-start;gap:10px;min-height:44px}
+  .f.ck>span{margin:0}
+  .f.ck input{order:-1}
+  .del{position:absolute;top:6px;right:6px}
+}
+</style>
+<section class="card">
+  <h2><i>3</i> <span id="log-title">Business journeys</span></h2>
+  <div class="jh trip" id="jh"></div>
+  <div id="rows"></div>
+  <button type="button" class="add noprint" id="add">+ Add journey</button>
+</section>
+
+<style>
+.total{background:var(--navy);color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;padding:22px 24px;margin-bottom:10px}
+.bits{display:flex;gap:14px 30px;flex-wrap:wrap}
+.bits div{font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:#a9c8d4}
+.bits b{display:block;font:700 26px/1.05 'Big Shoulders Display',sans-serif;color:#fff;text-transform:none;letter-spacing:0;margin-top:3px}
+.claim{text-align:right}
+.claim div{font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--orange);font-weight:700}
+.claim b{display:block;font:800 clamp(40px,9vw,54px)/1 'Big Shoulders Display',sans-serif;margin-top:4px}
+@media(max-width:600px){.claim{text-align:left}}
+.disc{font-size:14px;color:var(--brown);background:var(--amber);border-left:4px solid var(--orange);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 18px}
+</style>
+<div class="total">
+  <div class="bits" id="bits"></div>
+  <div class="claim"><div id="claim-k">Amount to claim</div><b id="claim-v">£0.00</b></div>
+</div>
+<p class="disc" id="disc" hidden></p>
+
+<style>
+.how{margin:0;font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:46px;font-weight:700;font-size:15px;border-radius:9px;padding:11px 20px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--navy)}
+.btn:hover{border-color:var(--navy)}
+.btn.pri{background:var(--orange);border-color:var(--orange)}
+.btn.pri:hover{filter:brightness(.96)}
+.btn.warn{border-color:#c0392b;color:#c0392b}
+.status{min-height:1.5em;font-size:14px;font-weight:600;color:var(--good);margin:10px 0 0}
+.status.bad{color:#a14b00}
+#fallback{width:100%;min-height:220px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:44px;display:flex;align-items:center}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border:1px solid var(--soft);border-radius:8px;padding:12px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:4px 0 0}
+.decl{font-size:14px;color:var(--muted);margin:16px 0 0}
+.sig{display:none}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff;font-size:12px}
+  header,.total{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header{margin-bottom:10px}
+  .noprint,.del{display:none!important}
+  .wrap{padding:0;max-width:none}
+  .card{border:1px solid #bbb;padding:10px 12px;margin-bottom:10px;break-inside:avoid}
+  .card h2{font-size:16px;margin-bottom:8px}
+  .jh{display:grid!important}
+  .jr{grid-template-columns:26px 110px repeat(4,minmax(0,1fr)) 70px 60px!important;border:0!important;border-bottom:1px solid #ddd!important;border-radius:0!important;padding:3px 0!important;margin:0!important;position:static!important}
+  .jr.visit{grid-template-columns:26px 110px minmax(0,1.4fr) minmax(0,1.2fr) 80px 60px 80px 100px!important}
+  .jh.trip{grid-template-columns:26px 110px repeat(4,minmax(0,1fr)) 70px 60px 0}
+  .jh.visit{grid-template-columns:26px 110px minmax(0,1.4fr) minmax(0,1.2fr) 80px 60px 80px 100px 0}
+  .jn em,.f>span{display:none!important}
+  .jn{grid-column:auto!important;text-align:center!important}
+  input[type=text],input[type=number],input[type=date],select{border:0!important;min-height:0;padding:0;font-size:12px;appearance:none;-webkit-appearance:none;background:none}
+  .total{padding:10px 16px;break-inside:avoid}
+  .send{border:0;padding:0}
+  .sig{display:flex;gap:60px;margin-top:28px}
+  .sig div{flex:1;border-top:1px solid var(--ink);padding-top:6px;font-size:12px;color:var(--muted)}
+}
+</style>
+<section class="card send">
+  <h2 class="noprint"><i>4</i> Send your claim</h2>
+  <p class="how noprint">Copy the claim and paste it into an email to the office, or print it or save it as a PDF to attach. Add any receipts. Claims are submitted monthly.</p>
+  <div class="acts noprint">
+    <button type="button" class="btn pri" id="copy">Copy claim</button>
+    <button type="button" class="btn" id="print">Print or save as PDF</button>
+    <button type="button" class="btn" id="dl-csv">Download CSV</button>
+    <button type="button" class="btn" id="clear">Clear all rows</button>
+  </div>
+  <p class="status noprint" id="status" aria-live="polite"></p>
+  <textarea id="fallback" class="noprint" readonly hidden aria-label="Claim text to copy"></textarea>
+  <details class="noprint">
+    <summary>Show the claim as text</summary>
+    <pre id="pre"></pre>
+  </details>
+  <p class="decl" id="decl"></p>
+  <div class="sig"><div id="sig-l">Employee signature and date</div><div>Approved by and date</div></div>
+</section>
+
+<style>
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rates div{border:1px solid var(--soft);border-radius:10px;padding:12px 14px}
+.rates h3{margin:0 0 6px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:var(--navy)}
+.rates p{margin:0;font-size:14px}
+@media(max-width:760px){.rates{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="card noprint">
+  <h2>Rates used</h2>
+  <div class="rates">
+    <div><h3>Company van fuel, Section 1</h3><p>HMRC advisory fuel rates for diesel from 1st December 2026: 16p up to 1600cc, 18p for 1601cc to 2000cc (Renault Trafic), 25p over 2000cc.</p></div>
+    <div><h3>Own vehicle, Section 2</h3><p>HMRC approved mileage rates for the 2026/27 tax year: 55p a mile for the first 10,000 business miles, then 25p.</p></div>
+    <div><h3>Subcontractors, Sections 3 and 4</h3><p>The first 25 road miles each way are in the day rate. Excess return miles: 25p a mile in your own vehicle, or an agreed fuel contribution in an Expyro van, only where agreed in advance.</p></div>
+  </div>
+  <p class="note">HMRC reviews advisory fuel rates on 1st March, 1st June, 1st September and 1st December, and the previous rate can be used for one month after a change. Sources: <a href="https://www.gov.uk/guidance/advisory-fuel-rates">gov.uk advisory fuel rates</a> and <a href="https://www.gov.uk/government/publications/rates-and-allowances-travel-mileage-and-fuel-allowances/travel-mileage-and-fuel-rates-and-allowances">gov.uk approved mileage rates</a>.</p>
+</section>
+
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const BANDS=[{id:'d1600',label:'1600cc or less',p:16,prev:15},{id:'d2000',label:'1601cc to 2000cc',p:18,prev:16},{id:'d2001',label:'Over 2000cc',p:25,prev:22}];
+const AFR_FROM='1st December 2026';
+const GRACE_END=new Date(2026,11,31,23,59,59);
+const MODES={
+  van:{who:'PAYE employee',veh:'company van',sec:'Section 1',name:'Employee',kind:'trip',title:'Business journeys',claim:'Amount to claim',
+    reminder:'<b>Business journeys only.</b> Claim office to site, site to site, site to office, and direct travel to a temporary site for Expyro work. Home to office is commuting and must not be claimed. Untick a row to leave it out. Keep your fuel receipts for the month.',
+    note:'The rate is HMRC\'s advisory fuel rate for diesel, in force from 1st December 2026. The Renault Trafic is in the 1601cc to 2000cc band. If you drive a different van, check its engine size on the V5. HMRC allows the previous rate for one month after a change, so 16p can still be used for this band until 31st December 2026.',
+    decl:'I confirm the journeys above were made in the course of Expyro business, the mileage is accurate, and fuel receipts for the period are retained and available on request. Private journeys and ordinary commuting are excluded.'},
+  own:{who:'PAYE employee',veh:'own vehicle',sec:'Section 2',name:'Employee',kind:'trip',title:'Business journeys',claim:'Amount to claim',
+    reminder:'<b>Business journeys only.</b> Claim office to site, site to site, site to office, and direct travel to a temporary site for Expyro work. Home to office is commuting and must not be claimed. Untick a row to leave it out.',
+    note:'HMRC approved mileage rates for the 2026/27 tax year: 55p a mile for the first 10,000 business miles, then 25p. The tax year runs from 6th April. Enter the business miles you have already claimed this tax year so the split is right. The rate covers fuel, wear, insurance, servicing and depreciation, so fuel receipts are not normally needed.',
+    decl:'I confirm the journeys above were made in the course of Expyro business and the mileage is accurate. Private journeys and ordinary commuting are excluded.'},
+  sub_own:{who:'Subcontractor',veh:'own vehicle',sec:'Section 3',name:'Subcontractor',kind:'visit',title:'Site visits',claim:'Discretionary contribution',
+    reminder:'<b>Only if agreed in advance.</b> The first 25 road miles each way are in your day rate. Beyond that, Expyro may pay 25p a mile on the excess return mileage, only where this was agreed in advance for the job. Tick "agreed" on a row to include it.',
+    note:'Measure the each way distance from your home postcode on the shortest reasonable road route in Google Maps. The 25p excess rate is set by Expyro\'s policy, not HMRC. It is a discretionary contribution, not an entitlement.',
+    decl:'I confirm the site visits above relate to authorised Expyro jobs and the distances are accurate. Excess mileage is claimed only where agreed in advance for the job. The first 25 miles each way are included in the day rate.',
+    disc:'This is a discretionary contribution, payable only where the excess mileage was agreed in advance for the job. It is not an entitlement.'},
+  sub_van:{who:'Subcontractor',veh:'company van',sec:'Section 4',name:'Subcontractor',kind:'visit',title:'Site visits',claim:'Discretionary fuel contribution',
+    reminder:'<b>No mileage rate with an Expyro van.</b> The first 25 road miles each way are in your day rate. Beyond that, any payment is a fuel contribution agreed per job, so enter the agreed amount and tick "agreed" to include it.',
+    note:'No mileage allowance applies when you use an Expyro van, because Expyro provides the vehicle. There is no set rate for the fuel contribution: enter the amount agreed in advance for each job. Excess miles are shown to help size that figure.',
+    decl:'I confirm the site visits above relate to authorised Expyro jobs and the distances are accurate. Any fuel contribution is claimed only where agreed in advance for the job, and no mileage allowance applies to use of an Expyro van.',
+    disc:'No mileage allowance applies to an Expyro van. This total is the fuel contributions agreed in advance for each job.'}
+};
+
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
+const r1=n=>Math.round(n*10)/10;
+const pence=p=>r1(p)+'p';
+const money=n=>'£'+n.toFixed(2);
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ordn=d=>{const s=['th','st','nd','rd'],v=d%100;return d+(s[(v-20)%10]||s[v]||s[0])};
+const fmtDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?ordn(+m[3])+' '+MONTHS[+m[2]-1]+' '+m[1]:''};
+const fmtMonth=s=>{const m=/^(\d{4})-(\d{2})$/.exec(s||'');return m?MONTHS[+m[2]-1]+' '+m[1]:''};
+const monthKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const blank=()=>({date:'',from:'',to:'',ref:'',reason:'',miles:'',biz:true,site:'',eachway:'',agreed:false,amount:''});
+const three=()=>[blank(),blank(),blank()];
+const defaults=()=>({mode:'van',who:'',veh:{van:'Renault Trafic',own:'',sub_own:'',sub_van:'Renault Trafic'},period:monthKey(new Date()),band:'d2000',rate:{van:18,own1:55,own2:25,sub:25},ytd:'',rows:{van:three(),own:three(),sub_own:three(),sub_van:three()}});
+const merge=(d,s)=>{
+  if(!s||typeof s!=='object')return d;
+  const o=Object.assign({},d,s);
+  o.veh=Object.assign({},d.veh,s.veh||{});
+  o.rate=Object.assign({},d.rate,s.rate||{});
+  o.rows=Object.assign({},d.rows);
+  Object.keys(d.rows).forEach(k=>{if(s.rows&&Array.isArray(s.rows[k])&&s.rows[k].length)o.rows[k]=s.rows[k].map(r=>Object.assign(blank(),r))});
+  if(!MODES[o.mode])o.mode='van';
+  if(!BANDS.some(b=>b.id===o.band))o.band='d2000';
+  return o;
+};
+let S=defaults();
+const KEY='expyro-travel-claim-v2';
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const loadLocal=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const band=()=>BANDS.find(b=>b.id===S.band)||BANDS[1];
+const exOf=r=>{const e=num(r.eachway);return e>25?(e-25)*2:0};
+
+const monthOptions=()=>{
+  const now=new Date(),keys=[];
+  for(let i=0;i<6;i++)keys.push(monthKey(new Date(now.getFullYear(),now.getMonth()-i,1)));
+  if(/^\d{4}-\d{2}$/.test(S.period)&&!keys.includes(S.period))keys.push(S.period);
+  return keys.map(k=>'<option value="'+k+'">'+fmtMonth(k)+'</option>').join('');
+};
+
+const renderDetails=()=>{
+  const m=S.mode,c=MODES[m];
+  let h='<div><label class="lb" for="who">'+c.name+' name</label><input type="text" id="who" autocomplete="name"></div>'
+    +'<div><label class="lb" for="veh">Vehicle</label><input type="text" id="veh" placeholder="Make and model"></div>'
+    +'<div><label class="lb" for="period">Claim month</label><select id="period">'+monthOptions()+'</select></div>';
+  if(m==='van')h+='<div><label class="lb" for="band">Engine size, diesel</label><select id="band">'+BANDS.map(b=>'<option value="'+b.id+'">'+b.label+', '+b.p+'p</option>').join('')+'</select></div>'
+    +'<div><label class="lb" for="rate-van">Rate, pence per mile</label><input type="number" id="rate-van" inputmode="decimal" min="0" step="0.1"><div class="hint" id="hint"></div></div>';
+  if(m==='own')h+='<div><label class="lb" for="rate-own1">First 10,000 miles, pence</label><input type="number" id="rate-own1" inputmode="decimal" min="0" step="0.1"></div>'
+    +'<div><label class="lb" for="rate-own2">After 10,000 miles, pence</label><input type="number" id="rate-own2" inputmode="decimal" min="0" step="0.1"></div>'
+    +'<div><label class="lb" for="ytd">Business miles claimed since 6th April</label><input type="number" id="ytd" inputmode="decimal" min="0" step="1" placeholder="0"></div>';
+  if(m==='sub_own')h+='<div><label class="lb" for="rate-sub">Excess mileage rate, pence</label><input type="number" id="rate-sub" inputmode="decimal" min="0" step="0.1"></div>';
+  $('details').innerHTML=h;
+  $('who').value=S.who||'';
+  $('veh').value=S.veh[m]||'';
+  $('period').value=S.period;
+  if(m==='van'){$('band').value=S.band;$('rate-van').value=S.rate.van}
+  if(m==='own'){$('rate-own1').value=S.rate.own1;$('rate-own2').value=S.rate.own2;$('ytd').value=S.ytd}
+  if(m==='sub_own')$('rate-sub').value=S.rate.sub;
+  $('note').textContent=c.note;
+};
+
+const F=(cls,label,inner)=>'<label class="f '+cls+'"><span>'+label+'</span>'+inner+'</label>';
+const rowHTML=(i,kind)=>{
+  const n='<div class="jn"><em>'+(kind==='trip'?'Journey ':'Visit ')+'</em>'+(i+1)+'</div>';
+  const d='<button type="button" class="del" data-del="'+i+'" aria-label="Remove row '+(i+1)+'">×</button>';
+  if(kind==='trip')return '<div class="jr trip" data-i="'+i+'">'+n
+    +F('','Date','<input type="date" data-k="date">')
+    +F('','From','<input type="text" data-k="from" placeholder="Start">')
+    +F('','To','<input type="text" data-k="to" placeholder="Destination">')
+    +F('','Job ref or site','<input type="text" data-k="ref" placeholder="Ref or address">')
+    +F('w','Reason','<input type="text" data-k="reason" placeholder="Purpose">')
+    +F('r','Miles','<input type="number" inputmode="decimal" min="0" step="0.1" data-k="miles" placeholder="0">')
+    +F('ck','Business journey','<input type="checkbox" data-k="biz">')+d+'</div>';
+  const last=S.mode==='sub_own'
+    ?'<div class="f r"><span>Contribution</span><b class="out" data-o="c"></b></div>'
+    :F('r','Agreed contribution, £','<input type="number" inputmode="decimal" min="0" step="0.01" data-k="amount" placeholder="0.00">');
+  return '<div class="jr visit" data-i="'+i+'">'+n
+    +F('','Date','<input type="date" data-k="date">')
+    +F('','Site or job ref','<input type="text" data-k="site" placeholder="Site or job ref">')
+    +F('w','Reason','<input type="text" data-k="reason" placeholder="Purpose">')
+    +F('r','Each way miles','<input type="number" inputmode="decimal" min="0" step="0.1" data-k="eachway" placeholder="0">')
+    +F('ck','Agreed in advance','<input type="checkbox" data-k="agreed">')
+    +'<div class="f r"><span>Excess miles, return</span><b class="out" data-o="x"></b></div>'+last+d+'</div>';
+};
+const HEAD={trip:['','Date','From','To','Job ref or site','Reason','Miles','Business',''],visit:['','Date','Site or job ref','Reason','Each way miles','Agreed','Excess return','Contribution','']};
+const RIGHT=['Miles','Each way miles','Excess return','Contribution'],CTR=['Business','Agreed'];
+
+const renderRows=()=>{
+  const kind=MODES[S.mode].kind,rows=S.rows[S.mode],box=$('rows');
+  $('jh').className='jh '+kind;
+  $('jh').innerHTML=HEAD[kind].map(h=>'<div class="'+(RIGHT.includes(h)?'r':CTR.includes(h)?'c':'')+'">'+h+'</div>').join('');
+  box.innerHTML=rows.map((r,i)=>rowHTML(i,kind)).join('');
+  box.querySelectorAll('.jr').forEach(el=>{
+    const r=rows[+el.dataset.i];
+    el.querySelectorAll('[data-k]').forEach(inp=>{if(inp.type==='checkbox')inp.checked=!!r[inp.dataset.k];else inp.value=r[inp.dataset.k]==null?'':r[inp.dataset.k]});
+  });
+  $('add').textContent=kind==='trip'?'+ Add journey':'+ Add site visit';
+  $('log-title').textContent=MODES[S.mode].title;
+};
+
+const compute=()=>{
+  const m=S.mode,rows=S.rows[m],o={bits:[],claim:0,rate:'',p:0};
+  if(m==='van'||m==='own'){
+    let miles=0,n=0;
+    rows.forEach(r=>{const x=num(r.miles);if(r.biz&&x>0){miles+=x;n++}});
+    if(m==='van'){
+      const p=num(S.rate.van);o.p=p;o.claim=miles*p/100;
+      o.bits=[['Business journeys',n],['Business miles',r1(miles)],['Rate',pence(p)]];
+      o.rate=pence(p)+' a mile, HMRC advisory fuel rate for diesel '+band().label.toLowerCase()+' from '+AFR_FROM;
+    }else{
+      const p1=num(S.rate.own1),p2=num(S.rate.own2),ytd=num(S.ytd),a=Math.min(miles,Math.max(0,10000-ytd)),b=miles-a;
+      o.claim=a*p1/100+b*p2/100;
+      o.bits=[['Journeys',n],['Miles at '+pence(p1),r1(a)],['Miles at '+pence(p2),r1(b)]];
+      o.rate=pence(p1)+' a mile for the first 10,000 business miles, then '+pence(p2)+', HMRC approved mileage rates 2026/27. Business miles already claimed this tax year: '+r1(ytd);
+    }
+  }else{
+    let all=0,ag=0,amt=0,n=0;
+    rows.forEach(r=>{const x=exOf(r);if(num(r.eachway)>0)n++;all+=x;if(r.agreed){ag+=x;amt+=num(r.amount)}});
+    if(m==='sub_own'){
+      const p=num(S.rate.sub);o.p=p;o.claim=ag*p/100;
+      o.bits=[['Site visits',n],['Excess miles',r1(all)],['Agreed excess',r1(ag)],['Rate',pence(p)]];
+      o.rate=pence(p)+' a mile on agreed excess return mileage beyond 25 miles each way, Expyro policy Section 3';
+    }else{
+      o.claim=amt;
+      o.bits=[['Site visits',n],['Excess miles',r1(all)],['Mileage rate','None']];
+      o.rate='No mileage rate. Fuel contribution agreed per job, Expyro policy Section 4';
+    }
+  }
+  return o;
+};
+
+const claimText=o=>{
+  const m=S.mode,c=MODES[m],rows=S.rows[m],L=[];
+  L.push('EXPYRO TRAVEL CLAIM');
+  L.push(c.name+': '+(S.who||'not entered'));
+  L.push('Claim type: '+c.who+', '+c.veh+' (Travel Policy v2, '+c.sec+')');
+  L.push('Vehicle: '+(S.veh[m]||'not entered'));
+  L.push('Claim month: '+(fmtMonth(S.period)||'not entered'));
+  L.push('Rate: '+o.rate);
+  L.push('');
+  L.push(c.title+':');
+  let k=0;
+  rows.forEach(r=>{
+    if(c.kind==='trip'){
+      const x=num(r.miles);
+      if(!x&&!r.from&&!r.to)return;
+      k++;
+      L.push(k+'. '+[fmtDate(r.date)||'no date',(r.from||'start not entered')+' to '+(r.to||'destination not entered'),r.ref,r.reason,r1(x)+' miles'].filter(Boolean).join(', ')+(r.biz?'':' (not business, excluded)'));
+    }else{
+      const e=num(r.eachway);
+      if(!e&&!r.site)return;
+      k++;
+      const x=exOf(r);
+      const pay=r.agreed?'agreed in advance, '+money(m==='sub_own'?x*o.p/100:num(r.amount)):'not agreed in advance, not payable';
+      L.push(k+'. '+[fmtDate(r.date)||'no date',r.site,r.reason,r1(e)+' miles each way','excess '+r1(x)+' miles return',pay].filter(Boolean).join(', '));
+    }
+  });
+  if(!k)L.push('None entered');
+  L.push('');
+  o.bits.forEach(b=>L.push(b[0]+': '+b[1]));
+  L.push(c.claim+': '+money(o.claim));
+  L.push('');
+  L.push('Declaration: '+c.decl);
+  return L.join('\n');
+};
+
+const recalc=()=>{
+  const o=compute(),m=S.mode,c=MODES[m];
+  $('bits').innerHTML=o.bits.map(b=>'<div>'+esc(b[0])+'<b>'+esc(b[1])+'</b></div>').join('');
+  $('claim-k').textContent=c.claim;
+  $('claim-v').textContent=money(o.claim);
+  $('disc').hidden=!c.disc;
+  $('disc').textContent=c.disc||'';
+  if(c.kind==='visit')document.querySelectorAll('#rows .jr').forEach(el=>{
+    const r=S.rows[m][+el.dataset.i];if(!r)return;
+    const x=exOf(r),xe=el.querySelector('[data-o="x"]'),ce=el.querySelector('[data-o="c"]');
+    xe.textContent=r1(x);xe.classList.toggle('dim',x===0);
+    if(ce){if(r.agreed){ce.textContent=money(x*o.p/100);ce.classList.remove('dim')}else{ce.textContent=x>0?'Not agreed':'£0.00';ce.classList.add('dim')}}
+  });
+  const h=$('hint');
+  if(m==='van'&&h){
+    const b=band(),p=num(S.rate.van);
+    if(p===b.p){h.textContent='Matches HMRC from '+AFR_FROM;h.className='hint'}
+    else if(p===b.prev&&new Date()<=GRACE_END){h.textContent='Previous HMRC rate, allowed until 31st December 2026';h.className='hint'}
+    else{h.textContent='HMRC rate for this band is '+b.p+'p';h.className='hint off'}
+  }
+  $('pre').textContent=claimText(o);
+};
+
+const renderMode=()=>{
+  document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===S.mode)));
+  renderDetails();
+  $('reminder').innerHTML=MODES[S.mode].reminder;
+  $('decl').textContent=MODES[S.mode].decl;
+  $('sig-l').textContent=MODES[S.mode].name+' signature and date';
+  renderRows();
+  recalc();
+};
+
+const snap=()=>{try{if(window.claude&&window.claude.hot)window.claude.hot.snapshot(()=>S)}catch(e){}};
+const update=()=>{recalc();persist();snap()};
+const say=(msg,bad)=>{const s=$('status');s.textContent=msg;s.className='status'+(bad?' bad':'')};
+
+const onDetail=e=>{
+  const t=e.target,v=t.value;
+  switch(t.id){
+    case 'who':S.who=v;break;
+    case 'veh':S.veh[S.mode]=v;break;
+    case 'period':S.period=v;break;
+    case 'band':S.band=v;S.rate.van=band().p;$('rate-van').value=S.rate.van;break;
+    case 'rate-van':S.rate.van=v;break;
+    case 'rate-own1':S.rate.own1=v;break;
+    case 'rate-own2':S.rate.own2=v;break;
+    case 'ytd':S.ytd=v;break;
+    case 'rate-sub':S.rate.sub=v;break;
+    default:return;
+  }
+  update();
+};
+$('details').addEventListener('input',onDetail);
+$('details').addEventListener('change',onDetail);
+
+const onRow=e=>{
+  const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;
+  const el=t.closest('.jr');if(!el)return;
+  const r=S.rows[S.mode][+el.dataset.i];if(!r)return;
+  r[k]=t.type==='checkbox'?t.checked:t.value;
+  update();
+};
+$('rows').addEventListener('input',onRow);
+$('rows').addEventListener('change',onRow);
+$('rows').addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  S.rows[S.mode].splice(+b.dataset.del,1);
+  if(!S.rows[S.mode].length)S.rows[S.mode].push(blank());
+  renderRows();update();
+});
+$('add').addEventListener('click',()=>{
+  S.rows[S.mode].push(blank());renderRows();update();
+  const last=$('rows').lastElementChild,inp=last&&last.querySelector('input');if(inp)inp.focus();
+});
+$('modes').addEventListener('click',e=>{
+  const b=e.target.closest('.mode');if(!b)return;
+  S.mode=b.dataset.m;renderMode();persist();snap();say('');
+});
+
+$('copy').addEventListener('click',async()=>{
+  const t=claimText(compute()),f=$('fallback');
+  f.hidden=true;
+  try{await navigator.clipboard.writeText(t);say('Claim copied. Paste it into an email to the office.')}
+  catch(e){f.value=t;f.hidden=false;f.focus();f.select();say('Copying is blocked here, so the claim is in the box below. Select it all and copy it.',true)}
+});
+
+let armed=0;
+$('clear').addEventListener('click',()=>{
+  const b=$('clear');
+  const reset=()=>{armed=0;b.textContent='Clear all rows';b.classList.remove('warn')};
+  if(!armed){armed=setTimeout(reset,4000);b.textContent='Tap again to clear';b.classList.add('warn');return}
+  clearTimeout(armed);reset();
+  S.rows[S.mode]=three();renderRows();update();say('Rows cleared.');
+});
+
+const safe=s=>String(s||'').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim();
+const fname=ext=>['Expyro travel claim',safe(S.who),safe(fmtMonth(S.period))].filter(Boolean).join(' ')+'.'+ext;
+const cell=v=>{let s=String(v==null?'':v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+const csv=()=>{
+  const o=compute(),m=S.mode,c=MODES[m],rows=S.rows[m],out=[];
+  if(c.kind==='trip'){
+    out.push(['#','Date','From','To','Job ref or site','Reason','Miles','Business']);
+    rows.forEach((r,i)=>out.push([i+1,r.date,r.from,r.to,r.ref,r.reason,r.miles,r.biz?'Yes':'No']));
+  }else{
+    out.push(['#','Date','Site or job ref','Reason','Each way miles','Agreed in advance','Excess miles return','Contribution']);
+    rows.forEach((r,i)=>{const x=exOf(r);out.push([i+1,r.date,r.site,r.reason,r.eachway,r.agreed?'Yes':'No',r1(x),r.agreed?(m==='sub_own'?x*o.p/100:num(r.amount)).toFixed(2):'0.00'])});
+  }
+  out.push([]);
+  out.push([c.name,S.who]);out.push(['Vehicle',S.veh[m]]);out.push(['Claim month',fmtMonth(S.period)]);out.push(['Rate',o.rate]);out.push([c.claim,o.claim.toFixed(2)]);
+  return out.map(r=>r.map(cell).join(',')).join('\r\n');
+};
+const sheet=()=>{
+  const o=compute(),m=S.mode,c=MODES[m],rows=S.rows[m];
+  let head,body;
+  if(c.kind==='trip'){
+    head=['#','Date','From','To','Job ref or site','Reason','Miles','Business'];
+    body=rows.filter(r=>num(r.miles)||r.from||r.to).map((r,i)=>[i+1,fmtDate(r.date),r.from,r.to,r.ref,r.reason,r1(num(r.miles)),r.biz?'Yes':'No']);
+  }else{
+    head=['#','Date','Site or job ref','Reason','Each way miles','Agreed','Excess return','Contribution'];
+    body=rows.filter(r=>num(r.eachway)||r.site).map((r,i)=>{const x=exOf(r);return [i+1,fmtDate(r.date),r.site,r.reason,r1(num(r.eachway)),r.agreed?'Yes':'No',r1(x),r.agreed?money(m==='sub_own'?x*o.p/100:num(r.amount)):'Not agreed']});
+  }
+  const t='<table><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table>';
+  return '<!DOCTYPE html><html lang="en-GB"><head><meta charset="UTF-8"><title>Expyro travel claim</title><style>@page{size:A4 landscape;margin:12mm}body{font:12px/1.45 Arial,sans-serif;color:#1b2a31;margin:0;padding:16px}h1{background:#002A3A;color:#fff;margin:0 0 12px;padding:12px 16px;font-size:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact}dl{display:grid;grid-template-columns:140px 1fr;gap:4px 12px;margin:0 0 12px}dt{font-weight:700;color:#5d6b72}dd{margin:0}table{width:100%;border-collapse:collapse;margin:8px 0 12px}th,td{border:1px solid #bbb;padding:5px 7px;text-align:left}th{background:#eef2f4}.tot{font-size:16px;font-weight:700}.sig{display:flex;gap:60px;margin-top:40px}.sig div{flex:1;border-top:1px solid #1b2a31;padding-top:6px;color:#5d6b72}</style></head><body>'
+    +'<h1>Expyro travel claim</h1><dl><dt>'+esc(c.name)+'</dt><dd>'+esc(S.who)+'</dd><dt>Claim type</dt><dd>'+esc(c.who+', '+c.veh+' (Travel Policy v2, '+c.sec+')')+'</dd><dt>Vehicle</dt><dd>'+esc(S.veh[m])+'</dd><dt>Claim month</dt><dd>'+esc(fmtMonth(S.period))+'</dd><dt>Rate</dt><dd>'+esc(o.rate)+'</dd></dl>'
+    +t+'<p>'+o.bits.map(b=>esc(b[0])+': '+esc(b[1])).join(' &nbsp;|&nbsp; ')+'</p><p class="tot">'+esc(c.claim)+': '+esc(money(o.claim))+'</p><p>'+esc(c.decl)+'</p><div class="sig"><div>'+esc(c.name)+' signature and date</div><div>Approved by and date</div></div></body></html>';
+};
+
+const save=(name,data,type)=>{
+  try{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([data],{type:type}));
+    a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+    say('Saved '+name);
+  }catch(e){say('Download did not work here. Use Copy claim instead.',true)}
+};
+$('dl-csv').addEventListener('click',()=>save(fname('csv'),csv(),'text/csv'));
+$('print').addEventListener('click',()=>{try{window.print()}catch(e){say('Printing is not available here. Use Copy claim instead.',true)}});
+
+const start=d=>{S=merge(defaults(),(d&&d.mode)?d:(loadLocal()||{}));renderMode();snap()};
+const H=window.claude&&window.claude.hot;
+if(H&&H.ready)H.ready(start);else start((H&&H.data)||{});
+}
+</script>
+</body>
+</html>
